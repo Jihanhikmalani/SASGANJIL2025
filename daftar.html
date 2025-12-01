@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>daftar Siswa</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  
+  <div class="container">
+    <h1>Biodata</h1>
+    
+    <a href="tambah.html" class="button">Tambah Siswa</a>
+    
+    <table>
+      <thead>
+        <tr>
+          <th>NO</th>
+          <th>Nama Lengkap</th>
+          <th>Jenis Kelamin</th>
+          <th>Taggal Lahir</th>
+          <th>Agama</th>
+          <th>No. Telpon</th>
+          <th>Hobi</th>
+          <th>Cita-Cita</th>
+          <th>Alamat</th>
+          <th>Aksi</th>
+        </tr>
+      </thead>
+      <tbody id="tabelData"></tbody>
+      <table>
+    
+  </div>
+  
+  <script type="module">
+    import { tampilkanDaftarSiswa } from './main.js'
+    
+    
+    // eksekusi fungsi untuk menampilkan daftar siswa
+    tampilkanDaftarSiswa()
+  </script>
+</body>
+</html>

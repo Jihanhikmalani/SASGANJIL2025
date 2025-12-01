@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>tambah</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div class="container">
+    <h1>form tambah</h1>
+    
+    
+    <form id="formTambah">
+      <label>Nama Siswa :</label>
+      <input type="text"  id="namasiswa">
+        
+      
+      
+      <label>Jenis Kelamin</label>
+      <select name="jeniskelamin" id="jeniskelamin">
+        <option value="perempuan">perempuan</option>
+        <option value="laki-laki">laki-laki</option>
+      </select>
+      
+      
+      <label>Tanggal Lahir</label>
+      <input type="text" id="tanggallahir">
+
+       <label>Agama</label>
+       <select name="Agama" id="agama">
+         <option value="islam">islam</option>
+         <option value="Katholik">Katholik</option>
+         <option value="protestan">protestan</option>
+         <option value="budha">budha</option>
+         <option value="hindu">hindu</option>
+       </select>
+          
+          
+        <label>Hobi</label>
+        <input type="text" id="Hobi"/>
+          
+          <label>Cita-Cita</label>
+          <input type="text" id="CitaCita"/>
+          
+          
+          <label>Nomor Telpon</label>
+          <input type="text" id="NomorTelepon" />
+          
+          
+          <label>Alamat</label>
+          <input type="text" id="Alamat"  />
+          
+          
+                <button type="submit"  id="TombolSimpan">simpan</button>
+    </form>
+    
+    
+    
+  </div>
+  
+  <script type="module">
+    import { tambahDataSiswa } from './main.js'
+    
+    //mengirimkan data siswa dari form
+    const formTambah = document.getElementById('formTambah')
+    
+    //event ketika form disubmit
+    formTambah.addEventListener('submit', function(e) {
+      //mencegah reload halaman
+      e.preventDefault()
+      
+      //eksekusi fungsi tambah data siswa
+      tambahDataSiswa()
+    })
+  </script>
+</body>
+
+</html>
