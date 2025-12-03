@@ -1,4 +1,4 @@
-// Firebase
+
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.13.1/firebase-app.js";
 import {
   getFirestore,
@@ -26,112 +26,112 @@ const db = getFirestore(app)
 const siswaCollection = collection(db, "siswa")
 
 // fungsi untuk menampilkan daftar siswa
-export async function tampilkanDaftarSiswa() {
+export async function tampilkanBiodataSiswa() {
   // ambil snapshot data dari koleksi siswa
   const snapshot = await getDocs(siswaCollection)
   
-  // ambil elemen tabel data
+  // ambil element tabel data
   const tabel = document.getElementById("tabelData")
   
-  // kosongkan isi tabel
-  tabel.innerHTML =""
+  //kosongkan isi tablel 
+  tabel.innerHTML = ""
   
-  // loop setiap dokumen dalam snapshot 
+  //loop setiap dokumen dalam snapshot
   snapshot.forEach((doc) => {
-    // variabel untuk menyimpan data
+    // variabel untuk menyimpan data 
     const data = doc.data()
     const id = doc.id
     
-    // buat elemen baris baru
+    // buat element baris baru
     const baris = document.createElement("tr")
     
-    // buat elemen kolom untuk NIS
+    //buat element kolom untuk nis
     const kolomNo = document.createElement("td")
-    kolomNIS.textContent = data.no
+    kolomNo.textContent = data.no
     
-    // buat elemen kolom untuk nama
-    const kolomNamaLengkap= document.createElement("td")
-    kolomNamaLengkap.textContent = data.NamaLengkap
+    //buat element kolom untuk nama
+    const kolomNamaLengkap = document.createElement("td")
+    kolomNamaLengkap.textContent = data.namalengkap
     
-    //bual elemen kolom untuk kelas
-    const kolomJenisKelamin= document.createElement("td")
-    kolomJenisKelamin.textContent = data.JenisKelamin
+    // buat kolom kelas
+    const kolomJenisKelamin = document.createElement("td")
+    kolomJenisKelamin.textContent = data.jeniskelamin
     
-    // buat elemen kolom untuk aksi
-    const kolomTanggalLahir= document.createElement("td")
-    kolomTanggalLahir. textContent = data.TanggalLahir
+    const kolomTanggalLahir = document.createElement("td")
+    kolomTanggalLahir. textContent = data.tanggallahir
     
     const kolomAgama = document.createElement("td")
-    kolomAgama.textContent = data.Agama
+    kolomAgama.textContent = data.agama
     
     const kolomNoTelpon = document.createElement("td")
-    kolomNoTelpon.textContent = data.NoTelpon
-    
+    kolomNoTelpon.textContent = data.notelpon
     
     const kolomHobi = document.createElement("td")
-    kolomHobi.textcontent = data.Hobi
+    kolomHobi.textContent = data.hobi
     
     const kolomCitaCita = document.createElement("td")
-    kolomCitaCita.textContent = data.CitaCita
+    kolomCitaCita.textContent = data.citacita
     
     const kolomAlamat = document.createElement("td")
-  kolomAlamat.textContent = data.Alamat
-  
-  
-  const kolomAksi = document.createElement("td")
-  kolomAksi.textContent = data.Aksi
-  
-  
-  
-  
-    //buat tombol edit
+    kolomAlamat.textContent = data.alamat
+    // buat element kolom untuk Aksi
+    const kolomAksi = document.createElement("td")
+    
+    // buat tombol edit
     const tombolEdit = document.createElement("button")
-    tombolEdit.textContent="edit"
-    tombolEdit.href = "edit.html?id=" + id
+    tombolEdit.textContent = "Edit"
+    tombolEdit.href = "edit.html?id" + id
     tombolEdit.className = "button edit"
     
     //buat tombol hapus
     const tombolHapus = document.createElement("button")
     tombolHapus.textContent = "Hapus"
-    tombolHapus.className = "button delete" 
+    tombolHapus.className = "button delete"
     tombolHapus.onclick = async () => {
       await hapusSiswa(id)
     }
     
-    //tambahkan elemen ke dalam kolom Aksi
+    //tambahkan element ke dalam kolom aksi
     kolomAksi.appendChild(tombolEdit)
     kolomAksi.appendChild(tombolHapus)
     
-    //tambah kolom ke dalam baris
-    baris.appendChild(kolomNIS)
-    baris.appendChild(kolomNama)
-    baris.appendChild(kolomKelas)
+    //tambah kolom kedalam baris
+    baris.appendChild(kolomNo)
+    baris.appendChild(kolomNamaLengkap)
+    baris.appendChild(kolomTanggalLahir)
+    baris.appendChild(kolomJenisKelamin)
+    baris.appendChild(kolomAgama)
+    baris.appendChild(kolomNoTelpon)
+    baris.appendChild(kolomHobi)
+    baris.appendChild(kolomCitaCita)
+    baris.appendChild(kolomAlamat)
     baris.appendChild(kolomAksi)
     
-    //tambahkan baris ke dalam tabel
+    //tambahkan baris kedalam tabel
     tabel.appendChild(baris)
   })
 }
 
-//fungsi untuk menambah data siswa
-export async function tambahDataSiswa() {
+
+//fungsi untuk menambahkan data siswa
+export async function tambahBiodataSiswa() {
   //ambil nilai dari form
-  const no = document.getElementById('no').value
-  const namalengkap = document.getElementById('namalengkap').value
-  const jeniskelamin= document.getElementById('jeniskelamin').value
-  const tanggallahir = document.getElementById('tanggallahir').value
-  const agama = document.getElementById('agama').value
-  const notelpon = document.getElementById('notelpon').value
+  const no = document.getElementById('no').value;
+  const namalengkap = document.getElementById('namalengkap').value;
+  const jeniskelamin = document.getElementById('jeniskelamin').value;
+  const tanggallahir = document.getElementById('tanggallahir').value;
+  const agama = document.getElementById('agama').value;
+  const notelpon = document.getElementById('notelpon').value;
   const hobi = document.getElementById('hobi').value
-  const citacita = document.getElementById('citacita').value
-  const alamat = document.getElementById('alamat'). value 
+  const citacita = document.getElementById('citacita').value;
+  const alamat = document.getElementById('alamat').value; 
   
   
   
   //tambahkan data ke firestore
   await addDoc(siswaCollection, {
     no: no,
-    namalengkap : namalengkap,
+    namalengkap: namalengkap,
     jeniskelamin: jeniskelamin,
     tanggallahir: tanggallahir,
     agama: agama,
@@ -148,6 +148,10 @@ export async function tambahDataSiswa() {
 
 //fungsi untuk menghapus data siswa
 export async function hapusSiswa(id){
-  await deleteDoc(doc(db,"Biodata", id));
+  if (!confirm("yakin ingin menghapus data ini?")) return
+  //menghapus dokumen siswa berdasarkan id
+  await deleteDoc(doc(db,"siswa", id))
+  
+  // refresh data siswa
   await tampilkanBiodataSiswa()
 }

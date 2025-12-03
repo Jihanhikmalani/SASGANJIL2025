@@ -10,70 +10,62 @@
 
 <body>
   <div class="container">
-    <h1>form tambah</h1>
-    
-    
+    <h1>Form tambah</h1>
     <form id="formTambah">
-      <label>Nama Siswa :</label>
-      <input type="text"  id="namasiswa">
-        
       
+      <label> No</label>
+      <input type="text" id="no"/>
       
-      <label>Jenis Kelamin</label>
-      <select name="jeniskelamin" id="jeniskelamin">
-        <option value="perempuan">perempuan</option>
-        <option value="laki-laki">laki-laki</option>
+      <label> Nama lengkap</label>
+      <input type="text" id="namalengkap" />
+      
+      <label> Jenis Kelamin</label>
+   <select name="jeniskelamin" id="jeniskelamin">
+     <option value="Perempuan">Perempuan</option>
+     <option value="Laki laki">Laki laki</option>
+   </select>
+     
+      
+      <label>Tanggal lahir</label>
+      <input type="text"  id="tanggallahir"/>
+      
+      <label>Agama</label>
+      <select name="agama" id="agama">
+        <option value="Islam">Islam</option>
+        <option value="Katholik">Katholik</option>
+        <option value="Protestan">Protestan</option>
+        <option value="Budha">Budha</option>
+        <option value="Hindu">Hindu</option>
       </select>
       
+      <label>Hobi</label>
+      <input type="text" id="hobi"/>
       
-      <label>Tanggal Lahir</label>
-      <input type="text" id="tanggallahir">
-
-       <label>Agama</label>
-       <select name="Agama" id="agama">
-         <option value="islam">islam</option>
-         <option value="Katholik">Katholik</option>
-         <option value="protestan">protestan</option>
-         <option value="budha">budha</option>
-         <option value="hindu">hindu</option>
-       </select>
-          
-          
-        <label>Hobi</label>
-        <input type="text" id="Hobi"/>
-          
-          <label>Cita-Cita</label>
-          <input type="text" id="CitaCita"/>
-          
-          
-          <label>Nomor Telpon</label>
-          <input type="text" id="NomorTelepon" />
-          
-          
-          <label>Alamat</label>
-          <input type="text" id="Alamat"  />
-          
-          
-                <button type="submit"  id="TombolSimpan">simpan</button>
+      <label>Cita cita</label>
+      <input type="text" id="citacita">
+      
+      <label>No telepon</label>
+      <input type="text" id="notelpon">
+      
+      <label >Alamat</label>
+      <input type="text" id="alamat">
+      <button id="tombol" type="submit">simpan</button>
+      <a href="daftar.html">Daftar Siswa</a>
     </form>
-    
-    
-    
   </div>
   
   <script type="module">
-    import { tambahDataSiswa } from './main.js'
+    import { tambahBiodataSiswa } from './main.js'
     
-    //mengirimkan data siswa dari form
+    //mengirimkan data siswa ke form
     const formTambah = document.getElementById('formTambah')
     
-    //event ketika form disubmit
+    //event ketika form disumbit
     formTambah.addEventListener('submit', function(e) {
-      //mencegah reload halaman
+      //pencegah reload halaman
       e.preventDefault()
       
-      //eksekusi fungsi tambah data siswa
-      tambahDataSiswa()
+      tambahBiodataSiswa()
     })
   </script>
 </body>
